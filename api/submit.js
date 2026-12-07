@@ -49,7 +49,6 @@ module.exports = async (req, res) => {
           w.date <= today || toMin(w.end) <= toMin(w.start))
         return fail(res, "Each custom time window needs a future date and an end time after the start time.");
     }
-    if (!custom.length) return fail(res, "Please select at least one viewing time or enter a custom window.");
   }
 
   const fullName = `${first} ${last}`;
@@ -62,7 +61,8 @@ module.exports = async (req, res) => {
 
   const qList = questions.split("\n").map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, "").trim()).filter(Boolean);
   const timeList = picked.length ? slotText : customText;
-  const timeTitle = picked.length ? "AVAILABLE VIEWING TIMES (applicant selected all that work)" : "CUSTOM VIEWING TIMES (none of the listed slots worked)";
+  const noViewing = !picked.length && !custom.length;
+  const timeTitle = noViewing ? "VIEWING TIMES (applicant did not request a viewing yet)" : picked.length ? "AVAILABLE VIEWING TIMES (applicant selected all that work)" : "CUSTOM VIEWING TIMES (none of the listed slots worked)";
   const info = [
     ["Name", fullName],
     ["Email", email],
@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
     `ROOMMATE INQUIRY — ${fullName}`, "",
     "APPLICANT INFORMATION", ...numbered(info.map(([k, v]) => `${k}: ${v}`)), "",
     "QUESTIONS", ...(qList.length ? numbered(qList) : ["  (No questions submitted)"]), "",
-    timeTitle, ...numbered(timeList),
+    timeTitle, ...(noViewing ? ["  (No viewing times selected)"] : numbered(timeList)),
   ].join("\n");
 
   const h = (t) => `<h3 style="margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid #2f6f5e;color:#2f6f5e;font-size:15px;letter-spacing:.5px">${t}</h3>`;
@@ -91,7 +91,7 @@ ${ol(info.map(([k, v]) => `<li><b>${k}:</b> ${esc(v)}</li>`))}
 ${h("2. QUESTIONS")}
 ${qList.length ? ol(qList.map((q) => `<li>${esc(q)}</li>`)) : "<p style=\"margin:0;color:#667085\">(No questions submitted)</p>"}
 ${h("3. " + esc(timeTitle))}
-${ol(timeList.map((s) => `<li>${esc(s)}</li>`))}
+${noViewing ? "<p style=\"margin:0;color:#667085\">(No viewing times selected)</p>" : ol(timeList.map((s) => `<li>${esc(s)}</li>`))}
 </div>`;
 
   const user = process.env.GMAIL_USER || "3280fifthave@gmail.com";
