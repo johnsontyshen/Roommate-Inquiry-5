@@ -41,8 +41,9 @@ After Michael replies, draft one email per applicant, show it, and (with Gmail t
 - Subject: `Re: 5-Roommate-Inquiry-<First Last>`.
 - To: the applicant's email from the inquiry body. Create the draft with `replyToMessageId` set to the inquiry message and `to` set explicitly.
 - Tone: warm, concise, plain English (many applicants are non-native speakers: short sentences, no idioms). Greet by first name. Close with "Best regards, Michael".
-- Questions answered as a numbered list matching theirs; otherwise short paragraphs.
-- Plain text, no headings or heavy formatting.
+- Questions answered as a numbered list matching theirs, then "A few other things:" for fit notes (e.g. minimum stay). Otherwise short paragraphs.
+- **Viewing section:** never put the viewing under "A few other things". Give it its own section after them, with a bold `VIEWING` label, then one sentence with the chosen date and time, the address as "3280 East 5th Avenue, near Rupert Skytrain Station", and "Please reply to confirm." Highlight that sentence (bold, yellow background) using `htmlBody`, and also provide a plain-text `body` version (label only, no highlight).
+- Otherwise simple formatting, no other headings.
 
 ## Output
 1. Show each draft (subject, to, body).
