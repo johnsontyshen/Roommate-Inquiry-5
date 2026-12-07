@@ -37,8 +37,7 @@ After Michael replies, draft one email per applicant, show it, and (with Gmail t
    - Smoking, pets, drugs, or a second occupant mentioned: state the rules (no pets, drugs or smoking; single occupancy only).
 5. **Viewing times**: use the times Michael chose in Step 2. Offer or confirm exactly those, and nothing else. If the applicant requested no viewing and Michael offers none, omit the VIEWING section.
 6. **Mention only what's relevant** to their questions and situation (e.g. a student gets transit and nearby shops; a Work & Travel visa holder gets the all-inclusive rent). Don't dump the whole fact sheet.
-7. **Parking:** include one short line in every reply that free street parking is available (e.g. "Free street parking is available near the house."), under "A few other things:". Add it even if they didn't ask.
-8. Mention the reference check and half-month security deposit only if they ask about the process, or in a closing line when inviting them to proceed.
+7. Mention the reference check and half-month security deposit only if they ask about the process, or in a closing line when inviting them to proceed.
 
 ## Format
 - Subject: `Re: 5-Roommate-Inquiry-<First Last>`.
