@@ -24,9 +24,7 @@ module.exports = async (req, res) => {
   const job = yn(working) ? { where: clean(b.workPlace), howLong: clean(b.workDuration) } : null;
   if (job && (!job.where || !job.howLong)) return fail(res, "Please give your employer and how long you've worked there.");
 
-  const qa = (Array.isArray(b.qa) ? b.qa : []).slice(0, 20).map((x) => ({
-    q: clean(x && x.q, 600), a: clean(x && x.a, 1500), unanswered: !!(x && x.unanswered),
-  })).filter((x) => x.q);
+  const questions = String(b.questions ?? "").replace(/\r\n/g, "\n").trim().slice(0, 2000);
 
   // Viewing times (validated against server-generated slots)
   const lookup = slotLookup();
@@ -56,8 +54,8 @@ module.exports = async (req, res) => {
   const text = [
     `Roommate inquiry from ${fullName}`, "",
     `Name: ${fullName}`, `In school: ${schoolT}`, `Working: ${jobT}`, `On Work/Travel visa: ${visaT}`, "",
-    "QUESTIONS & ANSWERS",
-    ...(qa.length ? qa.flatMap((x) => [`Q: ${x.q}`, `A: ${x.a || "(no answer)"}${x.unanswered ? "  [NEEDS OWNER FOLLOW-UP]" : ""}`, ""]) : ["(none)", ""]),
+    "QUESTIONS",
+    questions || "(none)", "",
     picked.length ? "AVAILABLE VIEWING SLOTS (all that work)" : "NO LISTED SLOT WORKED — CUSTOM WINDOWS",
     ...(picked.length ? slotText : customText).map((s) => `- ${s}`),
   ].join("\n");
@@ -66,8 +64,8 @@ module.exports = async (req, res) => {
   const html = `<div style="font-family:Arial,sans-serif;max-width:640px">
 <h2>Roommate inquiry: ${esc(fullName)}</h2>
 <table style="border-collapse:collapse">${row("Name", fullName)}${row("In school", schoolT)}${row("Working", jobT)}${row("Work/Travel visa", visaT)}</table>
-<h3>Questions &amp; answers</h3>
-${qa.length ? qa.map((x) => `<p><b>Q:</b> ${esc(x.q)}<br><b>A:</b> ${esc(x.a || "(no answer)")}${x.unanswered ? ' <span style="color:#b00020"><b>[needs your follow-up]</b></span>' : ""}</p>`).join("") : "<p>(none)</p>"}
+<h3>Questions</h3>
+<p style="white-space:pre-wrap">${questions ? esc(questions) : "(none)"}</p>
 <h3>${picked.length ? "Viewing slots that work (all selected)" : "No listed slot worked — custom windows"}</h3>
 <ul>${(picked.length ? slotText : customText).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
 
