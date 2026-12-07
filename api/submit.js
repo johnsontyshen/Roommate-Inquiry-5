@@ -45,29 +45,42 @@ module.exports = async (req, res) => {
 
   const fullName = `${first} ${last}`;
   const subject = `5-Roommate-Inquiry-${fullName}`;
-  const customText = custom.map((w) => `${dateLabel(w.date)}, ${fmtTime(toMin(w.start))} – ${fmtTime(toMin(w.end))}`);
+  const customText = [...custom].sort((x, y) => (x.date + x.start).localeCompare(y.date + y.start)).map((w) => `${dateLabel(w.date)}, ${fmtTime(toMin(w.start))} – ${fmtTime(toMin(w.end))}`);
   const slotText = picked.map((id) => lookup.get(id));
   const schoolT = school ? `Yes — ${school.name}, study ends ${dateLabel(school.end)} (${school.end})` : "No";
   const jobT = job ? `Yes — ${job.where}, for ${job.howLong}` : "No";
   const visaT = yn(visa) ? "Yes" : "No";
 
+  const qList = questions.split("\n").map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, "").trim()).filter(Boolean);
+  const timeList = picked.length ? slotText : customText;
+  const timeTitle = picked.length ? "AVAILABLE VIEWING TIMES (applicant selected all that work)" : "CUSTOM VIEWING TIMES (none of the listed slots worked)";
+  const info = [
+    ["Name", fullName],
+    ["Currently in school", schoolT],
+    ["Currently working", jobT],
+    ["On a Work & Travel visa", visaT],
+  ];
+
+  const numbered = (items) => items.map((s, i) => `  ${i + 1}. ${s}`);
   const text = [
-    `Roommate inquiry from ${fullName}`, "",
-    `Name: ${fullName}`, `In school: ${schoolT}`, `Working: ${jobT}`, `On Work/Travel visa: ${visaT}`, "",
-    "QUESTIONS",
-    questions || "(none)", "",
-    picked.length ? "AVAILABLE VIEWING SLOTS (all that work)" : "NO LISTED SLOT WORKED — CUSTOM WINDOWS",
-    ...(picked.length ? slotText : customText).map((s) => `- ${s}`),
+    `ROOMMATE INQUIRY — ${fullName}`, "",
+    "APPLICANT INFORMATION", ...numbered(info.map(([k, v]) => `${k}: ${v}`)), "",
+    "QUESTIONS", ...(qList.length ? numbered(qList) : ["  (No questions submitted)"]), "",
+    timeTitle, ...numbered(timeList),
   ].join("\n");
 
-  const row = (k, v) => `<tr><td style="padding:6px 12px;font-weight:600;vertical-align:top">${k}</td><td style="padding:6px 12px">${esc(v)}</td></tr>`;
-  const html = `<div style="font-family:Arial,sans-serif;max-width:640px">
-<h2>Roommate inquiry: ${esc(fullName)}</h2>
-<table style="border-collapse:collapse">${row("Name", fullName)}${row("In school", schoolT)}${row("Working", jobT)}${row("Work/Travel visa", visaT)}</table>
-<h3>Questions</h3>
-<p style="white-space:pre-wrap">${questions ? esc(questions) : "(none)"}</p>
-<h3>${picked.length ? "Viewing slots that work (all selected)" : "No listed slot worked — custom windows"}</h3>
-<ul>${(picked.length ? slotText : customText).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`;
+  const h = (t) => `<h3 style="margin:24px 0 8px;padding-bottom:4px;border-bottom:2px solid #2f6f5e;color:#2f6f5e;font-size:15px;letter-spacing:.5px">${t}</h3>`;
+  const ol = (items) => `<ol style="margin:0;padding-left:24px;line-height:1.6">${items.join("")}</ol>`;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:640px;color:#1f2933;font-size:15px">
+<h2 style="margin:0 0 4px">Roommate inquiry — ${esc(fullName)}</h2>
+<div style="color:#667085;font-size:13px">3280 East 5th Avenue</div>
+${h("1. APPLICANT INFORMATION")}
+${ol(info.map(([k, v]) => `<li><b>${k}:</b> ${esc(v)}</li>`))}
+${h("2. QUESTIONS")}
+${qList.length ? ol(qList.map((q) => `<li>${esc(q)}</li>`)) : "<p style=\"margin:0;color:#667085\">(No questions submitted)</p>"}
+${h("3. " + esc(timeTitle))}
+${ol(timeList.map((s) => `<li>${esc(s)}</li>`))}
+</div>`;
 
   const user = process.env.GMAIL_USER || "3280fifthave@gmail.com";
   if (!process.env.GMAIL_APP_PASSWORD) return res.status(500).json({ error: "Email is not configured." });
