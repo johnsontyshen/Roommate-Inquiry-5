@@ -1,8 +1,3 @@
----
-name: 3280-east-5th-ave-property-facts
-description: Facts about the rental at 3280 East 5th Avenue, Vancouver (room, what rent includes, house rules, location). Use to answer prospective roommate questions.
----
-
 # 3280 East 5th Avenue – Property Facts
 
 > The assistant answers ONLY from this file. Anything marked TODO or not stated is treated as unknown and flagged for the owner to follow up.

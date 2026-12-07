@@ -3,7 +3,7 @@
 Static form (`public/`) + Vercel serverless functions (`api/`).
 
 - `api/slots.js` – viewing slots for the next 7 days (edit hours in `lib/slots.js`)
-- `property-skill/SKILL.md` – property facts, for drafting replies to inquiries (not used by the site itself)
+- `.claude/skills/roommate-reply-drafter/` – Claude skill that drafts email replies to inquiries; facts live in `property-facts.md` (not used by the site itself)
 - `api/submit.js` – validates and emails a summary, subject `5-Roommate-Inquiry-<First Last>`
 
 ## Deploy
