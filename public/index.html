@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roommate Inquiry – 3280 Fifth Ave</title>
+<title>Roommate Inquiry</title>
 <style>
   :root { --ink:#1f2933; --muted:#667085; --line:#d6dae1; --accent:#2f6f5e; --bg:#e3f4e6; }
   * { box-sizing: border-box; }
@@ -40,7 +40,7 @@
 <body>
 <main>
   <h1>Roommate Inquiry</h1>
-  <p class="sub">3280 Fifth Ave – tell us a bit about yourself, ask questions, and pick a time to view.</p>
+  <p class="sub">Tell us a bit about yourself, ask questions, and pick a time to view.</p>
 
   <form id="form" novalidate>
     <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -96,7 +96,7 @@
 
     <section>
       <h2>Viewing times</h2>
-      <p class="note">Select <b>all</b> times that work for you over the next week (<span id="tz"></span>).</p>
+      <p class="note">Select <b>all</b> times that work for you over the next week.</p>
       <div id="slots">Loading times…</div>
       <p><label style="font-weight:400;display:flex;gap:8px;align-items:center"><input type="checkbox" id="noneWork"> None of these times work for me</label></p>
       <div id="custom" class="hidden">
@@ -121,7 +121,7 @@ $("stayMonths").oninput = () => {
   const n = Number($("stayMonths").value), short = n > 0 && n < 6;
   $("stayNote").style.cssText = short ? "color:#8a5a00;font-weight:600" : "";
   $("stayNote").textContent = short
-    ? "Please note: the minimum length of stay is 6 months. You can still submit the form."
+    ? "Please note: the minimum length of stay is 6 months. You can still submit the form, but longer stays will be prioritized."
     : "The minimum length of stay is 6 months.";
 };
 
@@ -133,7 +133,7 @@ const radio = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).
 
 // Slots
 fetch("/api/slots").then((r) => r.json()).then((d) => {
-  today = d.today; $("tz").textContent = d.timezone.replace("_", " ");
+  today = d.today;
   const box = $("slots"); box.textContent = "";
   d.days.forEach((day) => {
     const h = document.createElement("div"); h.className = "day"; h.textContent = day.label;

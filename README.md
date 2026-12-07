@@ -8,7 +8,7 @@ Static form (`public/`) + Vercel serverless functions (`api/`).
 
 ## Deploy
 1. Push to GitHub, import the repo in Vercel.
-2. Set env vars (see `.env.example`): `GMAIL_APP_PASSWORD` (Google App Password for 3280fifthave@gmail.com), `VIEWING_TZ`.
+2. Set env vars (see `.env.example`): `GMAIL_APP_PASSWORD` (Google App Password for 3280fifthave@gmail.com).
 3. Deploy.
 
 ## Run locally
