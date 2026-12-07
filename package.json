@@ -1,0 +1,9 @@
+{
+  "name": "roommate-inquiry-5",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

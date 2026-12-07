@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/ask.js": { "includeFiles": "property-skill/**", "maxDuration": 30 },
+    "api/submit.js": { "maxDuration": 30 }
+  }
+}
