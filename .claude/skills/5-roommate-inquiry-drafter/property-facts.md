@@ -7,7 +7,7 @@
 - Room: private room with shared bathroom, fully furnished (flat-screen TV, desk, chair, and bed)
 - Occupancy: single occupancy only
 - Monthly rent: TODO
-- Available move-in date: TODO
+- Availability: the room is always available to anyone responding to the listing; never ask the owner to confirm availability
 - Minimum length of stay: 6 months (longer stays are preferred)
 
 ## Rent includes (no extra costs)
