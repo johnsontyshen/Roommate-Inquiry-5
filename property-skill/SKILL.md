@@ -13,7 +13,7 @@ description: Facts about the rental at 3280 East 5th Avenue, Vancouver (room, wh
 - Occupancy: single occupancy only
 - Monthly rent: TODO
 - Available move-in date: TODO
-- Lease length: longer stays are preferred (TODO: minimum stay)
+- Minimum length of stay: 6 months (longer stays are preferred)
 
 ## Rent includes (no extra costs)
 - Private room with shared bathroom

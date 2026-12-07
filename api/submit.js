@@ -18,6 +18,12 @@ module.exports = async (req, res) => {
   const email = clean(b.email, 120);
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return fail(res, "Please enter a valid email address.");
 
+  const moveIn = clean(b.moveIn, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(moveIn) || moveIn < todayISO()) return fail(res, "Please enter a move-in date that is today or later.");
+  const months = Number(b.stayMonths);
+  if (!Number.isInteger(months) || months < 1 || months > 60) return fail(res, "Please enter your length of stay in months (1-60).");
+  const shortStay = months < 6;
+
   const inSchool = b.inSchool, working = b.working, visa = b.visa;
   if (!["yes", "no"].includes(inSchool) || !["yes", "no"].includes(working) || !["yes", "no"].includes(visa))
     return fail(res, "Please answer the school, work and visa questions.");
@@ -60,6 +66,8 @@ module.exports = async (req, res) => {
   const info = [
     ["Name", fullName],
     ["Email", email],
+    ["Desired move-in date", `${dateLabel(moveIn)}, ${moveIn.slice(0, 4)}`],
+    ["Length of stay", `${months} month${months === 1 ? "" : "s"}${shortStay ? " — BELOW THE 6-MONTH MINIMUM (accepted; please follow up)" : ""}`],
     ["Currently in school", schoolT],
     ["Currently working", jobT],
     ["On a Work & Travel visa", visaT],

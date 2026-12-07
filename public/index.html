@@ -55,6 +55,12 @@
       <label for="email">Email address</label>
       <input type="email" id="email" autocomplete="email" required style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">
 
+      <div class="row">
+        <div><label for="moveIn">Desired move-in date</label><input type="date" id="moveIn" required></div>
+        <div><label for="stayMonths">Length of stay (months)</label><input type="number" id="stayMonths" min="1" max="60" step="1" inputmode="numeric" placeholder="e.g. 6" required></div>
+      </div>
+      <p class="note" id="stayNote">The minimum length of stay is 6 months.</p>
+
       <label>Are you currently in school?</label>
       <div class="choice" data-toggle="school">
         <label><input type="radio" name="inSchool" value="yes"> Yes</label>
@@ -110,6 +116,15 @@
 const $ = (id) => document.getElementById(id);
 let today = "";
 
+$("moveIn").min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$("stayMonths").oninput = () => {
+  const n = Number($("stayMonths").value), short = n > 0 && n < 6;
+  $("stayNote").style.cssText = short ? "color:#8a5a00;font-weight:600" : "";
+  $("stayNote").textContent = short
+    ? "Please note: the minimum length of stay is 6 months. You can still submit and the owner will follow up with you."
+    : "The minimum length of stay is 6 months.";
+};
+
 // show/hide conditional fields
 document.querySelectorAll("[data-toggle]").forEach((g) => g.addEventListener("change", () => {
   $(g.dataset.toggle).classList.toggle("hidden", g.querySelector("input:checked").value !== "yes");
@@ -150,7 +165,7 @@ $("form").onsubmit = async (e) => {
   e.preventDefault(); $("err").textContent = "";
   const body = {
     website: $("website").value,
-    firstName: $("firstName").value, lastName: $("lastName").value, email: $("email").value,
+    firstName: $("firstName").value, lastName: $("lastName").value, email: $("email").value, moveIn: $("moveIn").value, stayMonths: $("stayMonths").value,
     inSchool: radio("inSchool"), schoolName: $("schoolName").value, studyEnd: $("studyEnd").value,
     working: radio("working"), workPlace: $("workPlace").value, workDuration: $("workDuration").value,
     visa: radio("visa"), questions: $("question").value,
