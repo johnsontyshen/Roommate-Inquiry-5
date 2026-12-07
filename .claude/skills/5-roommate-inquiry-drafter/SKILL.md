@@ -21,7 +21,9 @@ Inquiries are emails with subject `5-Roommate-Inquiry-<First Last>`, sent by the
 4. If none are unanswered, say so and stop.
 
 ### Step 2: Ask Michael for viewing times (do NOT draft yet)
-For each unanswered inquiry, list: applicant name, desired move-in date, stay length, and the **viewing times they offered** (numbered). Then ask which times work for Michael, or whether he wants to offer different ones. Wait for the answer before drafting. Skip drafting for any applicant whose times Michael doesn't resolve.
+For each unanswered inquiry, list: applicant name, desired move-in date, stay length, and the **viewing times they offered** (numbered). Then ask which times work for Michael, or whether he wants to offer different ones. Wait for the answer before drafting.
+
+Viewing times are optional on the form. If an inquiry says "(No viewing times selected)" or "did not request a viewing yet", say so, and ask Michael whether to invite them to a viewing and, if so, which times to offer. Skip drafting for any applicant whose times Michael doesn't resolve.
 
 ### Step 3: Draft replies for approval
 After Michael replies, draft one email per applicant, show it, and (with Gmail tools) save it as a Gmail **draft**. **Never send**; Michael reviews and sends.
@@ -33,7 +35,7 @@ After Michael replies, draft one email per applicant, show it, and (with Gmail t
 4. **Fit checks**, handled politely and without being pushy:
    - Stay under 6 months: say the minimum is 6 months (longer preferred) and ask if they can stay longer.
    - Smoking, pets, drugs, or a second occupant mentioned: state the rules (no pets, drugs or smoking; single occupancy only).
-5. **Viewing times**: use the times Michael chose in Step 2. Offer or confirm exactly those, and nothing else.
+5. **Viewing times**: use the times Michael chose in Step 2. Offer or confirm exactly those, and nothing else. If the applicant requested no viewing and Michael offers none, omit the VIEWING section.
 6. **Mention only what's relevant** to their questions and situation (e.g. a student gets transit and nearby shops; a Work & Travel visa holder gets the all-inclusive rent). Don't dump the whole fact sheet.
 7. Mention the reference check and half-month security deposit only if they ask about the process, or in a closing line when inviting them to proceed.
 
