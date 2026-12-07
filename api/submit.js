@@ -15,6 +15,9 @@ module.exports = async (req, res) => {
   const first = clean(b.firstName, 60), last = clean(b.lastName, 60);
   if (!first || !last) return fail(res, "First and last name are required.");
 
+  const email = clean(b.email, 120);
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return fail(res, "Please enter a valid email address.");
+
   const inSchool = b.inSchool, working = b.working, visa = b.visa;
   if (!["yes", "no"].includes(inSchool) || !["yes", "no"].includes(working) || !["yes", "no"].includes(visa))
     return fail(res, "Please answer the school, work and visa questions.");
@@ -56,6 +59,7 @@ module.exports = async (req, res) => {
   const timeTitle = picked.length ? "AVAILABLE VIEWING TIMES (applicant selected all that work)" : "CUSTOM VIEWING TIMES (none of the listed slots worked)";
   const info = [
     ["Name", fullName],
+    ["Email", email],
     ["Currently in school", schoolT],
     ["Currently working", jobT],
     ["On a Work & Travel visa", visaT],
@@ -86,7 +90,7 @@ ${ol(timeList.map((s) => `<li>${esc(s)}</li>`))}
   if (!process.env.GMAIL_APP_PASSWORD) return res.status(500).json({ error: "Email is not configured." });
   try {
     const t = nodemailer.createTransport({ service: "gmail", auth: { user, pass: process.env.GMAIL_APP_PASSWORD } });
-    await t.sendMail({ from: user, to: "3280fifthave@gmail.com", subject, text, html });
+    await t.sendMail({ from: user, to: "3280fifthave@gmail.com", replyTo: `"${fullName.replace(/"/g, "")}" <${email}>`, subject, text, html });
     res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e);

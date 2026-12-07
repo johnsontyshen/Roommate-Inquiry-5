@@ -52,6 +52,9 @@
         <div><label for="lastName">Last name</label><input type="text" id="lastName" autocomplete="family-name" required></div>
       </div>
 
+      <label for="email">Email address</label>
+      <input type="email" id="email" autocomplete="email" required style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit">
+
       <label>Are you currently in school?</label>
       <div class="choice" data-toggle="school">
         <label><input type="radio" name="inSchool" value="yes"> Yes</label>
@@ -147,7 +150,7 @@ $("form").onsubmit = async (e) => {
   e.preventDefault(); $("err").textContent = "";
   const body = {
     website: $("website").value,
-    firstName: $("firstName").value, lastName: $("lastName").value,
+    firstName: $("firstName").value, lastName: $("lastName").value, email: $("email").value,
     inSchool: radio("inSchool"), schoolName: $("schoolName").value, studyEnd: $("studyEnd").value,
     working: radio("working"), workPlace: $("workPlace").value, workDuration: $("workDuration").value,
     visa: radio("visa"), questions: $("question").value,
