@@ -121,7 +121,7 @@ $("stayMonths").oninput = () => {
   const n = Number($("stayMonths").value), short = n > 0 && n < 6;
   $("stayNote").style.cssText = short ? "color:#8a5a00;font-weight:600" : "";
   $("stayNote").textContent = short
-    ? "Please note: the minimum length of stay is 6 months. You can still submit and the owner will follow up with you."
+    ? "Please note: the minimum length of stay is 6 months. You can still submit the form."
     : "The minimum length of stay is 6 months.";
 };
 

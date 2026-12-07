@@ -67,7 +67,7 @@ module.exports = async (req, res) => {
     ["Name", fullName],
     ["Email", email],
     ["Desired move-in date", `${dateLabel(moveIn)}, ${moveIn.slice(0, 4)}`],
-    ["Length of stay", `${months} month${months === 1 ? "" : "s"}${shortStay ? " — BELOW THE 6-MONTH MINIMUM (accepted; please follow up)" : ""}`],
+    ["Length of stay", `${months} month${months === 1 ? "" : "s"}${shortStay ? " — Note: the minimum length of stay is 6 months" : ""}`],
     ["Currently in school", schoolT],
     ["Currently working", jobT],
     ["On a Work & Travel visa", visaT],
