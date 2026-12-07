@@ -19,7 +19,7 @@
 - Laundry: washer and dryer inside the house, no charge for normal use (typically about once a week)
 - Basic household supplies (soap, etc.); toilet paper is provided for bathroom use only, not for personal use
 - Shared cooking utensils and cutlery
-- Free street parking
+- Free street parking is available (included in rent, no extra cost)
 - There are no extra costs: internet, heating, water, cleaner and laundry are all included in the rent
 
 ## Kitchen and water
