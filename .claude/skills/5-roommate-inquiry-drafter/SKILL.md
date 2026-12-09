@@ -32,11 +32,11 @@ For each unanswered inquiry give John:
 - **Source** (site form, JPCanada, Craigslist) and date received.
 - **Background summary** in 2-3 lines: name, occupation or school, visa status, move-in date, stay length, anything notable (pets, smoking, couple, language, budget). Say "not stated" for missing items; never guess.
 - **Their questions** (numbered) with the answer you will give, taken from property-facts.md. Mark any you cannot answer from the facts as "needs response".
-- **Required details check**: whether the inquiry already gives (1) move-in date, (2) length of stay, (3) work/school: location or school, job position or area of study, and how long. Mark each as given or "missing" (a partial answer, such as a school with no area of study, counts as missing the rest).
+- **Required details check**: whether the inquiry already gives (1) first and last name, (2) move-in date, (3) length of stay, (4) work/school: location or school, job position or area of study, and how long. Mark each as given or "missing" (a partial answer, such as a school with no area of study, counts as missing the rest). If anything is missing, this is an **ask-first** inquiry: do not propose a viewing for it yet.
 - **Viewing**: the times they requested (site form selected slots or custom window; listing messages: whatever they wrote), or "none requested".
 - **Flags**: stay under 6 months, smoking/pets/second occupant, anything else that conflicts with the rules.
 
-Then propose a viewing for each applicant using John's standing availability and the scheduling rules below, and ask John to confirm or change it. If an applicant requested no viewing, propose a slot anyway and ask whether to invite them. Wait for John's answer before drafting. Skip drafting for any applicant John doesn't resolve.
+Then propose a viewing for each applicant using John's standing availability and the scheduling rules below, and ask John to confirm or change it. For ask-first inquiries (required details missing), don't propose a slot; the viewing is set up after they reply with the details. If an applicant is complete but requested no viewing, propose a slot anyway and ask whether to invite them. Wait for John's answer before drafting. Skip drafting for any applicant John doesn't resolve.
 
 #### Viewing availability and scheduling
 Standing availability (Vancouver time), a starting point John can override each run:
@@ -65,11 +65,12 @@ After John replies, draft one email per applicant, show it, and (with Gmail tool
    - Smoking, pets, drugs, or a second occupant mentioned: state the rules (no pets, drugs or smoking; single occupancy only).
 5. **Viewing**: offer or confirm exactly the time John chose in Step 2, and nothing else. If the applicant requested no viewing and John offers none, omit the VIEWING section.
 6. **Mention only what's relevant** to their questions and situation (e.g. a student gets transit and nearby shops; a Work & Travel visa holder gets the all-inclusive rent). Don't dump the whole fact sheet. For listing-site applicants who introduced themselves, acknowledge their background in one friendly line.
-7. **Required details**: every reply must make sure we have these three, asking only for what is missing or incomplete (never re-ask what they already told us):
-   1. Move-in date
-   2. Length of stay
-   3. Work/school: location or school, job position or area of study, and how long
-   Ask in one short list (see Format). If all three are fully given, skip the list.
+7. **Required details, ask first**: we need these four from every applicant:
+   1. First and last name
+   2. Move-in date
+   3. Length of stay
+   4. Work/school: location or school, job position or area of study, and length of time
+   If any are missing or incomplete, the reply **asks for them first**: answer their questions as usual, then ask only for the missing items (never re-ask what they already told us), and **do not offer a viewing yet**. Omit the VIEWING section and end by saying you will arrange a viewing once you have their details. Once they reply with everything, the next run treats them as complete and schedules the viewing. If all four are fully given, skip the list and proceed normally. The site form already collects name, move-in, stay length and school/work place, so form inquiries usually only miss job position or area of study.
 8. Mention the reference check and half-month security deposit only if they ask about the process, or in a closing line when inviting them to proceed.
 
 ## Format
@@ -78,7 +79,7 @@ After John replies, draft one email per applicant, show it, and (with Gmail tool
 - Create the draft with `replyToMessageId` set to the inquiry message, and `to` set explicitly.
 - Tone: warm, concise, plain English (many applicants are non-native speakers: short sentences, no idioms). Greet by first name. Close with "Best regards, Michael" (the name used on the 3280fifthave@gmail.com account).
 - Questions answered as a numbered list matching theirs, then "A few other things:" for fit notes (e.g. minimum stay). Otherwise short paragraphs.
-- **Required details list:** when anything is missing, add a short line after "A few other things:" and before the VIEWING section: "To help me get to know you, please tell me:" followed by a numbered list of only the missing items, worded like the three above (e.g. "3. Where do you work or study, what is your job position or area of study, and for how long?"). Plain text, same in `body` and `htmlBody`.
+- **Required details list:** when anything is missing, add after "A few other things:" the line "To help me get to know you, please tell me:" followed by a numbered list of only the missing items, worded like the four above (e.g. "1. Your first and last name" or "4. Where do you work or study, what is your job position or area of study, and for how long?"). Plain text, same in `body` and `htmlBody`. Because the viewing waits, there is no VIEWING section in these drafts.
 - **Viewing section:** never put the viewing under "A few other things". Give it its own section after them, with a bold `VIEWING` label, then one sentence with the chosen date and time, the address as "3280 East 5th Avenue, near Rupert Skytrain Station", and "Please reply to confirm." Highlight that sentence (bold, yellow background) using `htmlBody`, and also provide a plain-text `body` version (label only, no highlight).
 - Otherwise simple formatting, no other headings.
 
