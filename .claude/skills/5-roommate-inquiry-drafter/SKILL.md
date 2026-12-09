@@ -39,16 +39,19 @@ Then propose a viewing for each applicant using John's standing availability and
 
 #### Viewing availability and scheduling
 Standing availability (Vancouver time), a starting point John can override each run:
-- Monday and Wednesday, 5:30 PM to 6:00 PM
+- Monday and Wednesday, 5:30 PM to 7:00 PM
 - Saturday and Sunday, 1:30 PM to 3:00 PM
 
-Viewings last 30 minutes, so a weekday window holds one viewing and a weekend window holds up to three (1:30, 2:00, 2:30).
+Viewings last 30 minutes, so each window has three start times (weekday 5:30, 6:00, 6:30; weekend 1:30, 2:00, 2:30).
 
-1. Find viewings already scheduled: `search_threads` for `in:sent subject:5-Roommate-Inquiry newer_than:21d` and `list_drafts`, and read the VIEWING lines of the replies (a viewing counts as scheduled once offered, unless John says it fell through). Also count the viewing times John gives you in chat this run.
-2. Never double-book a slot. Skip dates in the past.
-3. Consolidate: prefer a day that already has a viewing, using the next free 30-minute slot in that day's window (back to back). Open a new day only when no existing day works for the applicant.
-4. Respect what the applicant asked for. If their requested times overlap John's availability, choose from those. If they don't, offer the nearest available slot and say so in the draft ("none of your times fit, so I suggest ..."). Offer one slot per applicant.
-5. When John's chat message gives different availability, use that instead of the standing availability.
+1. Find viewings already scheduled: `search_threads` for `in:sent subject:5-Roommate-Inquiry newer_than:21d` and `list_drafts`, and read the VIEWING lines of the replies (a viewing counts as scheduled once offered, unless John says it fell through). Also count the viewing times John gives you in chat this run. Keep a running count of applicants per start time.
+2. Skip dates and times in the past.
+3. **Best case: group viewings.** Put applicants into the same start time, up to **4 applicants per start time**, so John can show several people at once. Prefer joining an existing start time that has fewer than 4 applicants.
+4. **Next best: back to back.** If no existing start time has room (or none fits the applicant), use the next free start time on a day that already has a viewing. Open a new day only when no existing day works.
+5. Respect what the applicant asked for. If their requested times overlap John's availability, choose from those. If they don't, offer the nearest available slot and say so in the draft ("none of your times fit, so I suggest ..."). Offer one slot per applicant.
+6. When John's chat message gives different availability, use that instead of the standing availability.
+7. In the Step 2 proposal, show for each applicant the slot and how many applicants are then in it (for example "Sat Dec 12, 1:30 PM, 3 of 4").
+8. When an applicant shares a start time with others, add one plain sentence to the VIEWING section: "Other people may view the room at the same time."
 
 ### Step 3: Draft replies for approval
 After John replies, draft one email per applicant, show it, and (with Gmail tools) save it as a Gmail **draft**. **Never send** unless John says to send that draft.
