@@ -63,7 +63,7 @@ After John replies, draft one email per applicant, show it, and (with Gmail tool
 4. **Fit checks**, handled politely and without being pushy:
    - Stay under 6 months: say the minimum is 6 months (longer preferred) and ask if they can stay longer.
    - Smoking, pets, drugs, or a second occupant mentioned: state the rules (no pets, drugs or smoking; single occupancy only).
-5. **Viewing**: offer or confirm exactly the time John chose in Step 2, and nothing else. If the applicant requested no viewing and John offers none, omit the VIEWING section.
+5. **Viewing**: propose exactly the slot(s) John chose in Step 2 as bullet points, and nothing else, with no address until the viewing is confirmed. When an applicant confirms a slot, the confirming reply restates the slot and gives the address. If the applicant requested no viewing and John offers none, omit the VIEWING section.
 6. **Mention only what's relevant** to their questions and situation (e.g. a student gets transit and nearby shops; a Work & Travel visa holder gets the all-inclusive rent). Don't dump the whole fact sheet. For listing-site applicants who introduced themselves, acknowledge their background in one friendly line.
 7. **Required details, ask first**: we need these four from every applicant:
    1. First and last name
