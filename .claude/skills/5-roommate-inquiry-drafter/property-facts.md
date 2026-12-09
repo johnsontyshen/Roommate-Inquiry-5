@@ -40,7 +40,7 @@
 ## Space and household
 - Three bathrooms (two showers) and a shared kitchen
 - Roommates are young working professionals and students aged 20–35, from Japan, Korea and Hong Kong
-- Quiet hours after 10 PM
+- Quiet hours: weekdays 10:00 PM to 7:00 AM, weekends 11:00 PM to 9:00 AM
 - There is no curfew
 - There is a maximum of 7 roommates in the house
 - Both male and female roommates are accepted; the main priority is to have nice and respectful people to live with
@@ -66,3 +66,49 @@
 - Single occupancy only
 - No using the washer and dryer during quiet hours
 - Garbage and recycling must be disposed of properly
+
+## House rules
+These rules may be revised or updated; any changes are provided to roommates by email.
+
+### Quiet hours
+- Weekdays: 10:00 PM to 7:00 AM. Weekends: 11:00 PM to 9:00 AM
+- Keep showers as brief and quiet as reasonably possible, because each shower is beside a bedroom
+- Do not use the washer or dryer during quiet hours
+
+### Important house rules
+- Do not wear outdoor shoes inside the house
+- Lock the front door every time you enter or leave
+- Turn off washroom lights, washroom fans and bedroom lights when you leave the room
+- Turn off hallway and entrance lights after 10:00 PM
+- Do not use high-wattage portable appliances that may trip the electrical breakers, including portable air conditioners and space heaters
+- No open flames or candles are allowed in the rooms
+
+### Washroom
+- Remove hair from the shower drain after each use
+- Label your toiletries and store them under the sink; keep the bathroom counter clear
+- Flush toilet paper only. Do not flush wipes, paper towels, hygiene products or other items
+- Extra toilet paper is stored under each bathroom sink; if none is available, take a replacement roll from the upstairs hallway shelf
+
+### Kitchen
+- After using the sink, clear the drain and place food scraps in the compost bin; do not leave food in the drain
+- Sweep the floor after cooking
+
+### Garbage and recycling
+- Food waste and regular household garbage: place in the large silver kitchen garbage bin and keep its lid closed
+- Clean plastic grocery bags: tie each bag in a loose knot and store it under the kitchen sink
+- Large items that do not fit in the kitchen bin: place in the large black container at the back of the house
+- Paper and cardboard: remove all food residue, flatten items and place them in the yellow bag; cut up items that do not fit; no Styrofoam or plastic in the yellow bag
+- Plastic and aluminum containers or cans: rinse and dry them, remove the lids and place them in the blue box
+- Glass containers: rinse and dry them, then place them in the grey box
+
+### Washer
+- Check and empty all clothing pockets
+- Add laundry detergent, then load the clothes
+- Set the switches to the blue-dot positions and pull the far-right switch to start the cycle
+- Remove your clothing within 30 minutes after the cycle ends
+
+### Dryer
+- Clean the lint screen before each load; a blocked lint screen increases drying time
+- Use the "Energy Preferred" automatic-dry setting where appropriate; it senses moisture and stops the cycle when the load is dry
+- To clean the lint screen, pull it from its holder, roll off the lint, place the lint in the garbage and reinstall the screen
+- Remove your clothing within 30 minutes after the cycle ends
