@@ -50,8 +50,7 @@ Viewings last 30 minutes, so each window has three start times (weekday 5:30, 6:
 4. **Next best: back to back.** If no existing start time has room (or none fits the applicant), use the next free start time on a day that already has a viewing. Open a new day only when no existing day works.
 5. Respect what the applicant asked for. If their requested times overlap John's availability, choose from those. If they don't, offer the nearest available slot and say so in the draft ("none of your times fit, so I suggest ..."). Offer one slot per applicant.
 6. When John's chat message gives different availability, use that instead of the standing availability.
-7. In the Step 2 proposal, show for each applicant the slot and how many applicants are then in it (for example "Sat Dec 12, 1:30 PM, 3 of 4").
-8. When an applicant shares a start time with others, add one plain sentence to the VIEWING section: "Other people may view the room at the same time."
+7. In the Step 2 proposal, show for each applicant the slot and how many applicants are then in it (for example "Sat Dec 12, 1:30 PM, 3 of 4"). Never mention other viewers in the draft; applicants don't need to know the viewing is shared.
 
 ### Step 3: Draft replies for approval
 After John replies, draft one email per applicant, show it, and (with Gmail tools) save it as a Gmail **draft**. **Never send** unless John says to send that draft.
