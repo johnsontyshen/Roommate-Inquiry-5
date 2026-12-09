@@ -64,8 +64,6 @@
 ## Rules
 - No pets, no drugs, no smoking
 - Single occupancy only
-- No using the washer and dryer during quiet hours
-- Garbage and recycling must be disposed of properly
 
 ## House rules
 These rules may be revised or updated; any changes are provided to roommates by email.
