@@ -60,6 +60,13 @@
 - Security deposit: half a month's rent
 - All roommates must go through a reference check as part of the application
 - Other application steps / documents needed: TODO
+- First month's rent is prorated by days: monthly rent x (days from move-in date to the end of the month, counting both) / (days in that month). Example: move-in Feb 9 in a 28-day February = 20 days, so $800 x 20 / 28 = $571.43
+- Everything is done by contract. The move-out date is the end date written in the contract. To stay longer, the contract is extended before it ends; if the roommate does not renew, they move out on the contract end date
+- A template roommate agreement can be shown to an applicant before they sign
+
+## Viewings
+- Viewings can be in person or by video call
+- For a video viewing, the applicant sends their availability (days and times, with their time zone)
 
 ## Rules
 - No pets, no drugs, no smoking

@@ -90,4 +90,4 @@ After John replies, draft one email per applicant, show it, and (with Gmail tool
 3. Report which drafts were created in Gmail. Remind that nothing was sent.
 
 ## Keeping facts current
-Edit property-facts.md only (replace TODOs as the owner provides answers). Don't copy facts into this file.
+Every time this skill runs, update the property facts. Whenever John gives you an answer, rule, price or policy that is not already in property-facts.md (for example how rent is prorated, or whether video viewings are offered), add it to property-facts.md in the matching section, replace any TODO it resolves, commit, and push to the default branch. Also add the same fact to the "3280 East 5th Avenue – Property Facts" Google doc-style sheet if you can reach it. Do not record one-off decisions for a single applicant (a specific viewing slot, an exception made for one person, the current head count) as general facts; ask John first if unsure. At the end of the run, tell John what you added. Edit property-facts.md only; don't copy facts into this file.
